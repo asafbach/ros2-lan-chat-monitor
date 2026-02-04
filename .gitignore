@@ -1,0 +1,13 @@
+# ROS 2 workspace artifacts
+build/
+install/
+log/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
