@@ -1,0 +1,90 @@
+:root {
+  --bg: #f2efe8;
+  --ink: #15202b;
+  --panel: #fffdfa;
+  --edge: #d5cec3;
+  --accent: #bf5b04;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #f9d7ab 0, transparent 22%),
+    radial-gradient(circle at 85% 20%, #ffc67c 0, transparent 20%),
+    var(--bg);
+}
+
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.stats {
+  margin: 1.2rem 0 1.8rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.card,
+.topic-card {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 10px 22px rgba(34, 34, 34, 0.06);
+}
+
+.card h3,
+.topic-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0.3rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.topics {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.topic-card p {
+  margin: 0.4rem 0 0;
+  line-height: 1.4;
+}
+
+.empty {
+  padding: 1rem;
+  border: 1px dashed var(--edge);
+  border-radius: 12px;
+  background: #fff;
+}
