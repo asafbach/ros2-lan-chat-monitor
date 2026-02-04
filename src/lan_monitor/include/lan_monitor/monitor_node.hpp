@@ -44,29 +44,43 @@ public:
   int http_port() const;
 
 private:
+  /// Collect + publish one snapshot tick to ROS topics.
   void publish_snapshot();
+  /// Replace cached snapshot state (typed + JSON) atomically.
   void update_latest_snapshot(const lan_monitor::msg::NetworkSnapshot & snapshot);
+  /// Return cached JSON under lock for HTTP responses.
   std::string latest_snapshot_json_locked() const;
 
+  /// Serialize a typed snapshot into the JSON contract used by the Web UI.
   std::string snapshot_to_json(const lan_monitor::msg::NetworkSnapshot & snapshot) const;
+  /// Convert rmw reliability enum to UI-friendly string.
   static std::string reliability_to_string(rmw_qos_reliability_policy_t policy);
+  /// Convert rmw durability enum to UI-friendly string.
   static std::string durability_to_string(rmw_qos_durability_policy_t policy);
+  /// Join namespace + node name into a canonical endpoint string.
   static std::string format_endpoint_name(const rclcpp::TopicEndpointInfo & info);
+  /// Escape control characters for JSON-safe string output.
   static std::string json_escape(const std::string & input);
 
+  /// Create and start the optional HTTP server thread.
   void maybe_start_http_bridge();
+  /// Stop HTTP server thread and release socket resources.
   void stop_http_bridge();
   // Single-threaded accept loop; kept intentionally minimal for predictable teardown in tests.
   void http_bridge_loop(std::stop_token stop_token, int server_fd);
+  /// Build a complete HTTP response payload with headers + body.
   std::string build_http_response(
     const std::string & status,
     const std::string & content_type,
     const std::string & body) const;
+  /// Route one HTTP request path to API/static handlers.
   std::string handle_http_request(const std::string & raw_path) const;
+  /// Load a whitelisted static Web UI asset from disk.
   bool read_web_asset(
     const std::string & raw_path,
     std::string & body,
     std::string & content_type) const;
+  /// Strip query string and normalize empty paths.
   static std::string normalize_path(const std::string & raw_path);
 
   rclcpp::Publisher<lan_monitor::msg::NetworkSnapshot>::SharedPtr snapshot_pub_;
