@@ -26,6 +26,8 @@ update the readme file when needed after change in the code while keeping the fi
 
 ## Rules
 - Every time the user provides a correction, append an explicit rule to this section so that the misstep is not repeated.
+- Prefer a solid open-source solution/library over writing subsystems from scratch; only custom-build when no suitable option exists or the user explicitly requests it.
+- Add concise but complete source-level documentation/comments in every newly added file (headers and implementations), not only in top-level docs.
 
 ## Skills
 A skill is a set of local instructions in a `SKILL.md` file. Use a listed skill whenever the user names it or the request clearly matches its description.

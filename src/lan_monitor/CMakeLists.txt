@@ -30,6 +30,10 @@ rosidl_get_typesupport_target(monitor_node_typesupport_target
 
 add_library(monitor_node_component SHARED
   src/monitor_node.cpp
+  src/snapshot_http_server.cpp
+  src/snapshot_httplib_http_server.cpp
+  src/snapshot_http_server_factory.cpp
+  src/snapshot_json_serializer.cpp
 )
 target_include_directories(monitor_node_component PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
