@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN Monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <header>
+      <p class="kicker">ROS 2 Telemetry</p>
+      <h1>LAN Monitor</h1>
+      <p class="subtitle">Live graph snapshot from <code>/api/snapshot</code></p>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section>
+      <h2>Topics</h2>
+      <div id="topics" class="topics"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
