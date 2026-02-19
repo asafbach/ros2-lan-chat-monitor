@@ -5,7 +5,11 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 find_package(ament_cmake REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(builtin_interfaces REQUIRED)
@@ -31,6 +35,7 @@ target_include_directories(monitor_node_component PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
 ament_target_dependencies(monitor_node_component
+  ament_index_cpp
   rclcpp
   std_msgs
 )
@@ -52,6 +57,9 @@ install(DIRECTORY include/
   DESTINATION include)
 
 install(DIRECTORY msg
+  DESTINATION share/${PROJECT_NAME}
+)
+install(DIRECTORY webui
   DESTINATION share/${PROJECT_NAME}
 )
 
